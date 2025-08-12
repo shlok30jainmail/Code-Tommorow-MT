@@ -1,6 +1,7 @@
 import Category from "../../models/categoryModel.js";
 import Service from "../../models/serviceModel.js";
 
+
 export const addCategory = async (req, res) => {
   const { categoryName } = req.body;
   try {

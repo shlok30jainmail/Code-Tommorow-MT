@@ -81,3 +81,38 @@ export const createProfile = async(req,res)=>{
         })
     }
 }
+
+export const getProfile = async(req,res)=>{
+  const {userId} = req.query;
+  try{
+    if(!userId){
+      return res.status(400).json({
+        success:false,
+        message:"userId is required !"
+      })
+    }
+
+    const data = await User.findById(userId);
+
+    if(!data){
+      return res.status(404).json({
+        success:false,
+        message:"User Not Found"
+      })
+    }
+
+    return res.status(200).json({
+      success:true,
+      message:"User Profile Fetched Successfully",
+      data:data
+    })
+
+  }catch(error){
+    return res.status(500).json({
+      success:falsr,
+      message:error.message
+    })
+  }
+}
+
+
